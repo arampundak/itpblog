@@ -5,8 +5,11 @@ tags: [hri27, sdc, brief]
 Read this first in every session. Update when a decision changes. Drafts are versioned (Paper Draft N); this brief is overwritten.
 Previous version's notes from Aram are answered below.
 
-## The message and research question (chosen Nov 10)
-"What if the shop could talk back?" (how to be a good teacher): In a shared makerspace, how can a robot guide newcomers in using machines while building their confidence and agency, so they finish the job on their own, bring staff fewer (but better) questions, and leave able to do what they didn't think they could?
+## The message and research question (updated Nov 14)
+Title: What If the Shop Could Talk Back? How a Robot Can Be a Good Teacher in a Shared Makerspace
+Subtitle: Degrees of Socratic teaching in human robot interaction
+Research question: How much should a robot tell a newcomer in a shared makerspace, so they finish the job themselves, bring staff fewer but better questions, and leave confident they can do it again?
+
 Objective: fewer questions to staff, newcomers finishing on their own, agency. Ari handles the simple, repeated guidance; people keep judgment and connection.
 Closing line: "The measure of a teaching robot is what people can do when it's gone."
 Latest draft: [[Paper Draft 6]].

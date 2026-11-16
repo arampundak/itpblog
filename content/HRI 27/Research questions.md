@@ -3,8 +3,11 @@ date: 2026-11-09
 tags: [hri27, sdc, thesis, research-questions]
 ---
 
-## CHOSEN (Nov 10) — for the SDC paper
-> "What if the shop could talk back?" (how to be a good teacher): In a shared makerspace, how can a robot guide newcomers in using machines while building their confidence and agency, so they finish the job on their own, bring staff fewer (but better) questions, and leave able to do what they didn't think they could?
+## CHOSEN (updated Nov 14) — for the SDC paper
+
+> Title: What If the Shop Could Talk Back? How a Robot Can Be a Good Teacher in a Shared Makerspace
+> Subtitle: Degrees of Socratic teaching in human robot interaction
+> Research question: How much should a robot tell a newcomer in a shared makerspace, so they finish the job themselves, bring staff fewer but better questions, and leave confident they can do it again?
 
 Objective (Aram): fewer questions to staff, students finishing on their own while learning, agency. Ari helps with the simple, repeated things and does not replace human connection (Itai's notes: "shop manager says talk to Ari").
 Core concept: **degrees of Socraticness** (Aditya). Coined term: **Aristotle machine**. Surveillance is no longer the frame; the visor and consent remain the public-space complication.
