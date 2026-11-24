@@ -1,0 +1,439 @@
+{
+ "_note": "Edit freely, then press Reload in the Director. Step types: pose, gesture, say, macro, clip, emotion, wait. 'before' = seconds to wait first; 'async': don't wait for this step to finish; say never blocks unless 'block': true.",
+ "lines": {
+  "F1": "Hi!",
+  "F2": "Hi! What are we making today?",
+  "F3": "Let's do it together, so next time you won't need me.",
+  "F4": "What material are you using?",
+  "F5": "Can I take a look? If you open my visor, I'll only look at the laser bed.",
+  "F6": "The thick one is double-wall. The MakerSpace handbook doesn't allow it in the laser. It can catch fire.",
+  "F7": "And staff approve every material before you cut. Show them.",
+  "F8": "Open your file in Illustrator on the laser computer, starting from the shop's template. Cut lines are 0.01 stroke, in red.",
+  "F9": "And turn the fume extraction on before every cut.",
+  "F10": "Can you show me?",
+  "F11": "What do you think would help?",
+  "F12": "Two things change a cut: speed and power. Slower, or stronger?",
+  "F13": "Try it on a corner first.",
+  "F14": "Go for it.",
+  "F15": "Of course. I can't see now, but I'm still listening.",
+  "F16": "Bye!"
+ },
+ "scenes": [
+  {
+   "id": "1",
+   "name": "Title (white table)",
+   "start": [
+    {
+     "macro": "Sleep"
+    }
+   ],
+   "cues": [
+    {
+     "label": "D (off): 'Hi Ari.'  ->  wake, 'Hi!', tilt",
+     "steps": [
+      {
+       "macro": "Wake"
+      },
+      {
+       "say": "F1"
+      },
+      {
+       "gesture": "tilt"
+      }
+     ]
+    },
+    {
+     "label": "(reset for next take) sleep",
+     "steps": [
+      {
+       "pose": "level",
+       "dur": 0.4,
+       "async": true
+      },
+      {
+       "macro": "Sleep"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "name": "Hello",
+   "start": [
+    {
+     "macro": "Sleep"
+    }
+   ],
+   "cues": [
+    {
+     "label": "D: 'Hi Ari.'  ->  wake, look at D, 'Hi! What are we making today?' + tilt",
+     "steps": [
+      {
+       "macro": "Wake"
+      },
+      {
+       "pose": "look_D",
+       "dur": 0.9
+      },
+      {
+       "say": "F2"
+      },
+      {
+       "gesture": "tilt",
+       "before": 1.0
+      }
+     ]
+    },
+    {
+     "label": "D: birdhouse / don't remember  ->  'Let's do it together...'",
+     "steps": [
+      {
+       "pose": "level",
+       "dur": 0.4,
+       "async": true
+      },
+      {
+       "say": "F3"
+      },
+      {
+       "gesture": "small_nod",
+       "before": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "name": "Material + consent",
+   "start": [
+    {
+     "macro": "Awake at D"
+    }
+   ],
+   "cues": [
+    {
+     "label": "->  'What material are you using?' + tilt",
+     "steps": [
+      {
+       "say": "F4"
+      },
+      {
+       "gesture": "tilt",
+       "before": 0.6
+      }
+     ]
+    },
+    {
+     "label": "D: single + double wall  ->  'Can I take a look? ...visor...'",
+     "steps": [
+      {
+       "pose": "level",
+       "dur": 0.4,
+       "async": true
+      },
+      {
+       "say": "F5"
+      }
+     ]
+    },
+    {
+     "label": "D opens the visor  ->  look at bed, 'The thick one is double-wall...'",
+     "steps": [
+      {
+       "pose": "look_bed",
+       "dur": 1.0
+      },
+      {
+       "wait": 0.7
+      },
+      {
+       "say": "F6"
+      }
+     ]
+    },
+    {
+     "label": "D: 'Okay. Single-wall, then.'  ->  look at D, 'And staff approve...'",
+     "steps": [
+      {
+       "pose": "look_D",
+       "dur": 0.8
+      },
+      {
+       "say": "F7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "name": "The file",
+   "start": [
+    {
+     "macro": "Awake at D"
+    }
+   ],
+   "cues": [
+    {
+     "label": "->  look at computer, 'Open your file in Illustrator...'",
+     "steps": [
+      {
+       "pose": "look_computer",
+       "dur": 1.0
+      },
+      {
+       "say": "F8"
+      }
+     ]
+    },
+    {
+     "label": "D: 'Got it.'  ->  look at the machine, 'And turn the fume extraction on...'",
+     "steps": [
+      {
+       "pose": "look_bed",
+       "dur": 0.9
+      },
+      {
+       "say": "F9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "name": "The test cut (wow)",
+   "start": [
+    {
+     "macro": "Awake at D"
+    }
+   ],
+   "cues": [
+    {
+     "label": "D: 'It didn't cut all the way through.'  ->  'Can you show me?'",
+     "steps": [
+      {
+       "say": "F10"
+      },
+      {
+       "gesture": "small_nod",
+       "before": 0.2
+      }
+     ]
+    },
+    {
+     "label": "D puts the piece on the bed  ->  look at bed",
+     "steps": [
+      {
+       "pose": "look_bed",
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "label": "->  'What do you think would help?' + tilt",
+     "steps": [
+      {
+       "say": "F11"
+      },
+      {
+       "gesture": "tilt",
+       "before": 0.5
+      }
+     ]
+    },
+    {
+     "label": "D: '...I'm not sure.'  ->  look at D, 'Two things change a cut... Slower, or stronger?'",
+     "steps": [
+      {
+       "pose": "look_D",
+       "dur": 0.9
+      },
+      {
+       "say": "F12"
+      },
+      {
+       "gesture": "tilt",
+       "before": 2.4
+      }
+     ]
+    },
+    {
+     "label": "D: 'Slower.'  ->  'Try it on a corner first.' + nod",
+     "steps": [
+      {
+       "pose": "level",
+       "dur": 0.3,
+       "async": true
+      },
+      {
+       "say": "F13"
+      },
+      {
+       "gesture": "nod"
+      }
+     ]
+    },
+    {
+     "label": "clean cut, D: 'Yes!'  ->  nod",
+     "steps": [
+      {
+       "gesture": "nod"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "name": "Alone",
+   "start": [
+    {
+     "macro": "Awake at D"
+    }
+   ],
+   "cues": [
+    {
+     "label": "D: 'I'm going to cut the rest...'  ->  nod, 'Go for it.'",
+     "steps": [
+      {
+       "gesture": "small_nod"
+      },
+      {
+       "say": "F14"
+      }
+     ]
+    },
+    {
+     "label": "laser runs  ->  watch the bed, still",
+     "steps": [
+      {
+       "pose": "look_bed",
+       "dur": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "name": "The friend",
+   "start": [
+    {
+     "macro": "Awake at bed"
+    }
+   ],
+   "cues": [
+    {
+     "label": "Friend: 'Is that the laser?'  ->  look at friend",
+     "steps": [
+      {
+       "pose": "look_friend",
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "label": "Friend closes the visor  ->  'Of course. I can't see now, but I'm still listening.'",
+     "steps": [
+      {
+       "wait": 0.4
+      },
+      {
+       "say": "F15"
+      },
+      {
+       "gesture": "small_nod",
+       "before": 1.0
+      }
+     ]
+    },
+    {
+     "label": "D: 'Thanks, Ari. I've got this one.'  ->  look at D, 'Bye!', sleep",
+     "steps": [
+      {
+       "pose": "look_D",
+       "dur": 0.7
+      },
+      {
+       "say": "F16"
+      },
+      {
+       "wait": 0.6
+      },
+      {
+       "macro": "Sleep"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P",
+   "name": "Playground / tests",
+   "start": [
+    {
+     "macro": "Awake at D"
+    }
+   ],
+   "cues": [
+    {
+     "label": "breathing loop x3",
+     "steps": [
+      {
+       "gesture": "breath"
+      },
+      {
+       "gesture": "breath"
+      },
+      {
+       "gesture": "breath"
+      }
+     ]
+    },
+    {
+     "label": "think",
+     "steps": [
+      {
+       "gesture": "think"
+      }
+     ]
+    },
+    {
+     "label": "tour: D, bed, computer, friend, D",
+     "steps": [
+      {
+       "pose": "look_D"
+      },
+      {
+       "wait": 0.5
+      },
+      {
+       "pose": "look_bed"
+      },
+      {
+       "wait": 0.5
+      },
+      {
+       "pose": "look_computer"
+      },
+      {
+       "wait": 0.5
+      },
+      {
+       "pose": "look_friend"
+      },
+      {
+       "wait": 0.5
+      },
+      {
+       "pose": "look_D"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

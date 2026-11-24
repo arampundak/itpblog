@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Ari Director</title>
+<style>
+  :root { --bg:#111214; --panel:#1b1d21; --line:#2c2f35; --text:#e8e6e1; --dim:#8d8f94;
+          --accent:#f29a3a; --ok:#59c27a; --bad:#e5534b; --warn:#e2b93b; --blue:#5aa1e8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.35 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  header { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+           padding:8px 12px; background:#0b0c0d; border-bottom:1px solid var(--line); }
+  h1 { font-size:15px; margin:0 8px 0 0; letter-spacing:.04em; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:14px 0 6px; }
+  h2:first-child { margin-top:0; }
+  .pill { padding:3px 8px; border-radius:99px; font-size:12px; background:#24272c; color:var(--dim); }
+  .pill.on { color:#111; font-weight:600; }
+  .pill.ok.on { background:var(--ok); } .pill.bad.on { background:var(--bad); color:#fff; }
+  .pill.warn.on { background:var(--warn); } .pill.blue.on { background:var(--blue); }
+  button { background:#2a2d33; color:var(--text); border:1px solid #3a3e45; border-radius:8px; padding:8px 10px;
+           font:inherit; cursor:pointer; touch-action:manipulation; }
+  button:hover { border-color:#5a5f68; } button:active { transform:translateY(1px); }
+  button.big { font-size:18px; padding:14px 18px; font-weight:600; }
+  button.freeze { background:var(--bad); border-color:var(--bad); color:#fff; font-weight:700; }
+  button.next { background:var(--accent); border-color:var(--accent); color:#111; }
+  button.sel { outline:2px solid var(--accent); }
+  button.small { padding:4px 7px; font-size:12px; }
+  kbd { font:11px ui-monospace, Menlo, monospace; color:var(--dim); border:1px solid #444; border-radius:4px; padding:0 4px; margin-left:4px; }
+  main { display:grid; grid-template-columns: 1.15fr 1fr 1fr; gap:10px; padding:10px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; min-width:0; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .cue { display:block; width:100%; text-align:left; margin:4px 0; padding:9px 10px; }
+  .cue.done { color:var(--dim); }
+  .cue.next { border-color:var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+  .cue.last { background:#33291d; }
+  .scenes button { padding:6px 9px; }
+  .line { display:grid; grid-template-columns: 46px 1fr auto; gap:6px; align-items:center; padding:4px 0; border-bottom:1px solid #24262b; }
+  .line .t { font-size:12.5px; } .line .t.missing { color:var(--bad); }
+  .dur { color:var(--dim); font-size:11px; }
+  select, input[type=text], input[type=number] { background:#141517; color:var(--text); border:1px solid #3a3e45; border-radius:6px; padding:6px; font:inherit; }
+  #pad { position:relative; width:100%; aspect-ratio: 1.5; background:
+         radial-gradient(circle at 50% 50%, #26292e 0 2px, transparent 3px),
+         linear-gradient(#2a2d33 1px, transparent 1px) 0 0/10% 10%,
+         linear-gradient(90deg, #2a2d33 1px, transparent 1px) 0 0/10% 10%, #15171a;
+         border:1px solid #3a3e45; border-radius:10px; touch-action:none; cursor:crosshair; }
+  #pad.active { border-color:var(--accent); }
+  #dot { position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:var(--accent);
+         left:50%; top:50%; pointer-events:none; box-shadow:0 0 0 4px rgba(242,154,58,.25); }
+  .padlbl { position:absolute; font-size:11px; color:var(--dim); }
+  .slider { display:grid; grid-template-columns: 70px 1fr 54px; gap:6px; align-items:center; margin:6px 0; }
+  input[type=range] { width:100%; accent-color: var(--accent); }
+  .mono { font:12px ui-monospace, Menlo, monospace; }
+  #log { font:11.5px ui-monospace, Menlo, monospace; color:var(--dim); white-space:pre-wrap; max-height:180px; overflow:auto; }
+  .readout { display:grid; grid-template-columns: repeat(3, 1fr); gap:2px 10px; }
+  .readout span b { color:var(--text); font-weight:500; }
+  .warnbox { background:#3a1d1b; border:1px solid var(--bad); padding:8px; border-radius:8px; margin-bottom:8px; display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ARI DIRECTOR</h1>
+  <span id="pConn" class="pill ok">robot</span>
+  <span id="pLimit" class="pill warn">LIMIT</span>
+  <span id="pFrozen" class="pill bad">FROZEN</span>
+  <span id="pRec" class="pill bad">REC</span>
+  <span id="pPup" class="pill blue">PUPPET</span>
+  <span id="pSpeak" class="pill ok">speaking</span>
+  <span id="pCal" class="pill warn">not calibrated</span>
+  <span id="pMock" class="pill blue">MOCK</span>
+  <span style="flex:1"></span>
+  <label class="row" style="gap:4px">speed <input id="speed" type="range" min="0.2" max="1.5" step="0.05" value="1" style="width:110px"></label>
+  <label class="row" style="gap:4px"><input id="wobble" type="checkbox"> speech wobble</label>
+  <button id="reload" class="small">Reload files</button>
+  <button id="unfreeze" class="small">Unfreeze</button>
+  <button id="freeze" class="freeze big">FREEZE<kbd style="color:#fff;border-color:#fff">esc</kbd></button>
+</header>
+
+<main>
+  <!-- ============ SCRIPT ============ -->
+  <section>
+    <div id="calwarn" class="warnbox">ari_limits.json is not calibrated: the robot is held to a small default envelope. Run ari_limits.py first.</div>
+    <h2>Scenes</h2>
+    <div id="scenes" class="row scenes"></div>
+    <div class="row" style="margin:10px 0">
+      <button id="next" class="next big" style="flex:1">NEXT CUE<kbd>space</kbd></button>
+      <button id="again" class="big">Again<kbd>r</kbd></button>
+      <button id="reset" class="big" title="Go to the scene's start pose">Reset scene</button>
+    </div>
+    <div id="cues"></div>
+    <h2>Log</h2>
+    <div id="log"></div>
+  </section>
+
+  <!-- ============ MOVES + LINES ============ -->
+  <section>
+    <h2>Moves</h2>
+    <div id="macros" class="row"></div>
+    <h2>Gestures</h2>
+    <div id="gestures" class="row"></div>
+    <div class="row" style="margin-top:6px">
+      <span class="dim">scale</span><input id="gscale" type="range" min="0.3" max="1.8" step="0.1" value="1" style="width:120px"><span id="gscaleV" class="mono">1.0</span>
+    </div>
+    <h2>Teach a pose (saves where the head is now)</h2>
+    <div class="row">
+      <select id="poseSel"></select>
+      <select id="poseWhat"><option value="auto">same keys as before</option><option value="head">head only</option><option value="antennas">antennas only</option><option value="all">everything</option></select>
+      <input id="poseNew" type="text" placeholder="or new name" style="width:110px">
+      <button id="poseSave">Save pose</button>
+      <button id="poseGo">Go</button>
+    </div>
+    <h2>Lines <button id="stopAudio" class="small" style="float:right">Stop audio<kbd>s</kbd></button></h2>
+    <div id="lines"></div>
+    <h2>Type to say (Ari's voice, ~1-3 s delay)</h2>
+    <div class="row"><input id="sayText" type="text" style="flex:1" placeholder="Anything..."><button id="sayGo">Say</button></div>
+  </section>
+
+  <!-- ============ PUPPET ============ -->
+  <section>
+    <h2>Puppet <span class="dim" style="text-transform:none;letter-spacing:0">(P toggles; gamepad works when ON)</span></h2>
+    <div class="row" style="margin-bottom:8px">
+      <button id="pupBtn" class="big" style="flex:1">Puppet OFF<kbd>p</kbd></button>
+      <label class="row" style="gap:4px"><input id="facing" type="checkbox" checked> I face the robot</label>
+    </div>
+    <div id="pad"><div id="dot"></div>
+      <span class="padlbl" style="top:4px;left:50%;transform:translateX(-50%)">look up</span>
+      <span class="padlbl" style="bottom:4px;left:50%;transform:translateX(-50%)">look down</span>
+    </div>
+    <div class="slider"><span>roll</span><input id="sRoll" type="range" step="0.5"><span id="vRoll" class="mono"></span></div>
+    <div class="slider"><span>height</span><input id="sZ" type="range" step="0.5"><span id="vZ" class="mono"></span></div>
+    <div class="slider"><span>antennas</span><input id="sAnt" type="range" min="0" max="100" step="1" value="0"><span id="vAnt" class="mono"></span></div>
+    <div class="slider"><span>body</span><input id="sBody" type="range" step="0.5"><span id="vBody" class="mono"></span></div>
+    <h2>Record a take</h2>
+    <div class="row">
+      <input id="recName" type="text" placeholder="name, e.g. nod_warm" style="width:150px">
+      <button id="recBtn">REC</button>
+    </div>
+    <h2>Clips</h2>
+    <div class="row"><select id="clipSel" style="flex:1"></select>
+      <label><input id="clipRel" type="checkbox" checked> relative</label></div>
+    <div class="row" style="margin-top:6px"><span class="dim">scale</span><input id="clipScale" type="number" value="1" step="0.1" style="width:60px">
+      <span class="dim">speed</span><input id="clipSpeed" type="number" value="1" step="0.1" style="width:60px"><button id="clipPlay">Play clip</button></div>
+    <h2>Pollen emotions (scaled, clamped)</h2>
+    <div class="row"><button id="emoLoad" class="small">Load library</button><select id="emoSel" style="flex:1"></select>
+      <input id="emoScale" type="number" value="0.6" step="0.1" style="width:60px"><button id="emoPlay">Play</button></div>
+    <h2>Head now</h2>
+    <div id="readout" class="readout mono"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let ST = null, puppetOn = false, ws = null;
+const pup = { yaw:0, pitch:0, roll:0, z:0, ant:0, body:0 };
+
+async function post(url, body={}) {
+  try { await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); }
+  catch(e) { console.warn(e); }
+  refresh();
+}
+
+// ---------------------------------------------------------------- render
+function render(s) {
+  const first = !ST; ST = s;
+  $('pConn').classList.toggle('on', !s.error); $('pConn').classList.toggle('ok', !s.error);
+  $('pConn').classList.toggle('bad', !!s.error); $('pConn').textContent = s.error ? 'ROBOT ERROR' : 'robot ok';
+  $('pLimit').classList.toggle('on', s.clipped);
+  $('pFrozen').classList.toggle('on', s.frozen);
+  $('pRec').classList.toggle('on', s.recording);
+  $('pPup').classList.toggle('on', s.puppet);
+  $('pSpeak').classList.toggle('on', s.speaking);
+  $('pCal').classList.toggle('on', !s.calibrated);
+  $('pMock').style.display = s.mock ? '' : 'none'; $('pMock').classList.add('on');
+  $('calwarn').style.display = s.calibrated ? 'none' : 'block';
+  if (document.activeElement !== $('wobble')) $('wobble').checked = s.wobble;
+
+  // scenes + cues (rebuilt only when something changed, so clicks are never lost)
+  const sk = JSON.stringify([s.scenes, s.scene_i, s.cue_i, s.next_i]);
+  if (sk !== render.sk) {
+    render.sk = sk;
+    const sc = $('scenes'); sc.innerHTML = '';
+    s.scenes.forEach((x, i) => {
+      const b = document.createElement('button'); b.textContent = x.id + ' ' + x.name;
+      if (i === s.scene_i) b.classList.add('sel');
+      b.onclick = () => post('/api/scene', {scene:i}); sc.appendChild(b);
+    });
+    const cues = $('cues'); cues.innerHTML = '';
+    s.scenes[s.scene_i].cues.forEach((label, i) => {
+      const b = document.createElement('button'); b.className = 'cue';
+      if (i < s.next_i) b.classList.add('done');
+      if (i === s.next_i) b.classList.add('next');
+      if (i === s.cue_i) b.classList.add('last');
+      b.textContent = (i+1) + '.  ' + label;
+      b.onclick = () => post('/api/cue', {scene:s.scene_i, cue:i}); cues.appendChild(b);
+    });
+  }
+  $('log').textContent = s.log.join('\n'); $('log').scrollTop = 1e9;
+
+  if (first) buildStatic(s);
+  // readout
+  const r = s.sent;
+  $('readout').innerHTML = ['yaw','pitch','roll','x','y','z','ant_r','ant_l','body'].map(k => {
+    const lim = s.limits[k] || ['', ''];
+    return `<span>${k} <b>${r[k]}</b> <span class="dim">[${lim[0]}, ${lim[1]}]</span></span>`; }).join('');
+  if (!puppetOn) syncPuppetFromState();
+  // clips & emotions lists (keep selection)
+  fillSelect($('clipSel'), s.clips); fillSelect($('emoSel'), s.emotions);
+  renderLines(s);
+}
+
+function fillSelect(sel, items) {
+  const cur = sel.value, key = items.join('|');
+  if (sel.dataset.key === key) return;
+  sel.dataset.key = key; sel.innerHTML = items.map(x => `<option>${x}</option>`).join('');
+  if (items.includes(cur)) sel.value = cur;
+}
+
+function buildStatic(s) {
+  const m = $('macros'); m.innerHTML = '';
+  s.macros.forEach(x => {
+    const b = document.createElement('button'); b.innerHTML = x.name + (x.key ? `<kbd>${x.key}</kbd>` : '');
+    b.onclick = () => post('/api/macro', {name:x.name}); m.appendChild(b);
+  });
+  const g = $('gestures'); g.innerHTML = '';
+  const gkeys = {tilt:'t', nod:'n'};
+  s.gestures.forEach(x => {
+    const b = document.createElement('button'); b.innerHTML = x + (gkeys[x] ? `<kbd>${gkeys[x]}</kbd>` : '');
+    b.onclick = () => post('/api/gesture', {name:x, scale:+$('gscale').value}); g.appendChild(b);
+  });
+  $('poseSel').innerHTML = s.poses.map(p => `<option>${p}</option>`).join('');
+  const L = s.limits;
+  setRange($('sRoll'), L.roll); setRange($('sZ'), L.z); setRange($('sBody'), L.body);
+}
+function setRange(el, lim) { el.min = lim[0]; el.max = lim[1]; }
+
+let linesKey = '';
+function renderLines(s) {
+  const key = JSON.stringify(s.lines);
+  if (key === linesKey) return; linesKey = key;
+  const box = $('lines'); box.innerHTML = '';
+  Object.entries(s.lines).forEach(([id, L]) => {
+    const row = document.createElement('div'); row.className = 'line';
+    const b = document.createElement('button'); b.textContent = id; b.className = 'small';
+    b.onclick = () => post('/api/say', {id});
+    const t = document.createElement('div'); t.className = 't' + (L.ready ? '' : ' missing');
+    t.innerHTML = L.text + (L.dur ? ` <span class="dur">${L.dur.toFixed(1)}s</span>` : (L.ready ? '' : ' <span class="dur">(no audio yet)</span>'));
+    const right = document.createElement('div'); right.className = 'row';
+    if (L.takes.length) {
+      const sel = document.createElement('select'); sel.className = 'small';
+      sel.innerHTML = L.takes.map(x => `<option>${x}</option>`).join('');
+      const pl = document.createElement('button'); pl.textContent = '▶'; pl.className = 'small'; pl.title = 'play this take through Ari';
+      pl.onclick = () => post('/api/say_take', {take: sel.value});
+      const use = document.createElement('button'); use.textContent = 'use'; use.className = 'small';
+      use.onclick = () => post('/api/line/select', {id, take: sel.value});
+      right.append(sel, pl, use);
+    }
+    row.append(b, t, right); box.appendChild(row);
+  });
+}
+
+async function refresh() {
+  try { const r = await fetch('/api/state'); render(await r.json()); }
+  catch(e) { $('pConn').className = 'pill bad on'; $('pConn').textContent = 'NO SERVER'; }
+}
+setInterval(refresh, 300); refresh();
+
+// ---------------------------------------------------------------- puppet
+const pad = $('pad'), dot = $('dot');
+function lim(k) { return ST ? ST.limits[k] : [-10, 10]; }
+function sideMap(u, k) { const [lo, hi] = lim(k); return u >= 0 ? u * hi : -u * lo; }      // u in [-1,1]
+function sideInv(v, k) { const [lo, hi] = lim(k); return v >= 0 ? (hi ? v / hi : 0) : (lo ? -v / lo : 0); }
+let padU = 0, padV = 0;
+function placeDot() { dot.style.left = (50 + padU * 50) + '%'; dot.style.top = (50 + padV * 50) + '%'; }
+function applyPad() {
+  const flip = $('facing').checked ? 1 : -1;  // facing the robot: drag left -> robot looks to YOUR left (its right, -yaw)
+  pup.yaw = sideMap(flip * padU, 'yaw');
+  pup.pitch = sideMap(padV, 'pitch');          // down on the pad = nose down (+pitch)
+  placeDot();
+}
+function syncPuppetFromState() {
+  if (!ST) return; const r = ST.sent, flip = $('facing').checked ? 1 : -1;
+  padU = Math.max(-1, Math.min(1, flip * sideInv(r.yaw, 'yaw')));
+  padV = Math.max(-1, Math.min(1, sideInv(r.pitch, 'pitch'))); placeDot();
+  pup.yaw = r.yaw; pup.pitch = r.pitch; pup.roll = r.roll; pup.z = r.z; pup.body = r.body;
+  $('sRoll').value = r.roll; $('sZ').value = r.z; $('sBody').value = r.body;
+  const rhi = lim('ant_r')[1]; const up = -10;
+  pup.ant = Math.max(0, Math.min(100, (r.ant_r - up) / ((rhi - up) || 1) * 100)); $('sAnt').value = pup.ant;
+  showSliders();
+}
+function showSliders() {
+  $('vRoll').textContent = (+$('sRoll').value).toFixed(1); $('vZ').textContent = (+$('sZ').value).toFixed(1);
+  $('vAnt').textContent = (+$('sAnt').value).toFixed(0) + '%'; $('vBody').textContent = (+$('sBody').value).toFixed(1);
+}
+function padFromEvent(e) {
+  const r = pad.getBoundingClientRect();
+  padU = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+  padV = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+  applyPad();
+}
+pad.addEventListener('pointerdown', e => { if (!puppetOn) setPuppet(true); pad.setPointerCapture(e.pointerId); padFromEvent(e); pad.classList.add('active'); });
+pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) padFromEvent(e); });
+pad.addEventListener('pointerup', e => { pad.classList.remove('active'); });
+['sRoll','sZ','sAnt','sBody'].forEach(id => $(id).addEventListener('input', () => {
+  if (!puppetOn) setPuppet(true);
+  pup.roll = +$('sRoll').value; pup.z = +$('sZ').value; pup.ant = +$('sAnt').value; pup.body = +$('sBody').value; showSliders();
+}));
+function antennas() {
+  const up_r = -10, up_l = 10, a = pup.ant / 100;
+  return { ant_r: up_r + (lim('ant_r')[1] - up_r) * a, ant_l: up_l + (lim('ant_l')[0] - up_l) * a };
+}
+function openWS() {
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+  ws.onclose = () => setTimeout(openWS, 1000);
+}
+openWS();
+function setPuppet(on) {
+  if (on && !puppetOn) syncPuppetFromState();
+  puppetOn = on;
+  $('pupBtn').textContent = on ? 'Puppet ON' : 'Puppet OFF';
+  $('pupBtn').classList.toggle('next', on);
+  if (!on && ws && ws.readyState === 1) ws.send(JSON.stringify({on:false}));
+}
+$('pupBtn').onclick = () => setPuppet(!puppetOn);
+setInterval(() => {
+  if (!puppetOn || !ws || ws.readyState !== 1) return;
+  const p = { yaw: pup.yaw, pitch: pup.pitch, roll: pup.roll, z: pup.z, body: pup.body, ...antennas() };
+  ws.send(JSON.stringify({on:true, p}));
+}, 33);
+
+// gamepad: left stick yaw/pitch (rate), right stick roll/height (rate), LB/RB antennas,
+// A next cue, B freeze, X nod, Y tilt
+const prevBtn = {};
+function pollPad() {
+  const gp = (navigator.getGamepads ? [...navigator.getGamepads()] : []).find(g => g);
+  if (gp) {
+    const dz = v => Math.abs(v) < 0.12 ? 0 : v;
+    const press = i => gp.buttons[i] && gp.buttons[i].pressed;
+    const edge = i => { const p = press(i), was = prevBtn[i]; prevBtn[i] = p; return p && !was; };
+    if (edge(0)) post('/api/next');
+    if (edge(1)) { setPuppet(false); post('/api/freeze'); }
+    if (edge(2)) post('/api/gesture', {name:'nod', scale:+$('gscale').value});
+    if (edge(3)) post('/api/gesture', {name:'tilt', scale:+$('gscale').value});
+    if (puppetOn) {
+      padU = Math.max(-1, Math.min(1, padU + dz(gp.axes[0]) * 0.025));
+      padV = Math.max(-1, Math.min(1, padV + dz(gp.axes[1]) * 0.025)); applyPad();
+      const [rlo, rhi] = lim('roll'), [zlo, zhi] = lim('z');
+      pup.roll = Math.max(rlo, Math.min(rhi, pup.roll - dz(gp.axes[2] || 0) * 0.6));
+      pup.z = Math.max(zlo, Math.min(zhi, pup.z - dz(gp.axes[3] || 0) * 0.3));
+      if (press(4)) pup.ant = Math.min(100, pup.ant + 2.5);
+      if (press(5)) pup.ant = Math.max(0, pup.ant - 2.5);
+      $('sRoll').value = pup.roll; $('sZ').value = pup.z; $('sAnt').value = pup.ant; showSliders();
+    }
+  }
+  requestAnimationFrame(pollPad);
+}
+requestAnimationFrame(pollPad);
+
+// ---------------------------------------------------------------- buttons
+$('next').onclick = () => post('/api/next');
+$('again').onclick = () => post('/api/again');
+$('reset').onclick = () => ST && post('/api/scene', {scene: ST.scene_i});
+$('freeze').onclick = () => { setPuppet(false); post('/api/freeze'); };
+$('unfreeze').onclick = () => post('/api/unfreeze');
+$('reload').onclick = () => { linesKey = ''; render.sk = ''; ST = null; post('/api/reload'); };
+$('speed').oninput = () => post('/api/speed', {scale:+$('speed').value});
+$('wobble').onchange = () => post('/api/wobble', {on:$('wobble').checked});
+$('gscale').oninput = () => $('gscaleV').textContent = (+$('gscale').value).toFixed(1);
+$('stopAudio').onclick = () => post('/api/stop_audio');
+$('sayGo').onclick = () => { const t = $('sayText').value.trim(); if (t) post('/api/say_text', {text:t}); };
+$('sayText').addEventListener('keydown', e => { if (e.key === 'Enter') $('sayGo').click(); });
+$('poseSave').onclick = () => {
+  const name = $('poseNew').value.trim() || $('poseSel').value;
+  if (!confirm(`Save the current head position as pose "${name}"?`)) return;
+  post('/api/pose/save', {name, what:$('poseWhat').value}).then(() => { ST = null; });
+  $('poseNew').value = '';
+};
+$('poseGo').onclick = () => post('/api/pose', {name:$('poseSel').value});
+$('recBtn').onclick = () => {
+  if (ST && ST.recording) { post('/api/record/stop', {name: $('recName').value || ''}); $('recBtn').textContent = 'REC'; }
+  else { post('/api/record/start'); $('recBtn').textContent = 'STOP + SAVE'; }
+};
+$('clipPlay').onclick = () => post('/api/clip', {name:$('clipSel').value, relative:$('clipRel').checked, scale:+$('clipScale').value, speed:+$('clipSpeed').value});
+$('emoLoad').onclick = () => post('/api/emotions/load');
+$('emoPlay').onclick = () => post('/api/emotion', {name:$('emoSel').value, scale:+$('emoScale').value});
+
+// ---------------------------------------------------------------- keyboard
+document.addEventListener('keydown', e => {
+  if (['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName) && e.key !== 'Escape') return;
+  if (e.key === 'Escape') { setPuppet(false); post('/api/freeze'); e.preventDefault(); return; }
+  if (e.key === ' ') { post('/api/next'); e.preventDefault(); return; }
+  if (e.key === 'r') return post('/api/again');
+  if (e.key === 'p') return setPuppet(!puppetOn);
+  if (e.key === 's') return post('/api/stop_audio');
+  if (e.key === 't') return post('/api/gesture', {name:'tilt', scale:+$('gscale').value});
+  if (e.key === 'n') return post('/api/gesture', {name:'nod', scale:+$('gscale').value});
+  if (ST) { const m = ST.macros.find(x => x.key && x.key === e.key); if (m) post('/api/macro', {name:m.name}); }
+});
+</script>
+</body>
+</html>
