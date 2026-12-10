@@ -100,3 +100,281 @@
 21:11:24  say F4 (2.0s)
 21:11:28  say F5 (4.8s)
 21:12:30  === director stopped ===
+15:24:08  === director started ===
+15:24:16  SCENE 1 Title (white table): reset
+15:24:16  pose antennas_down (1.0s)
+15:24:17  pose sleep_head (2.0s)
+15:24:23  SCENE 4 Hello: reset
+15:24:23  pose antennas_down (1.0s)
+15:24:23  pose sleep_head (2.0s)
+15:24:27  SCENE 1 Title (white table): reset
+15:24:27  pose antennas_down (1.0s)
+15:24:27  pose sleep_head (2.0s)
+15:24:29  CUE 1.1: D (off): 'Hi Ari.'  ->  wake, 'Hi! I'm Ari.', tilt
+15:24:29  pose neutral (1.4s)
+15:24:30  pose antennas_up (0.8s)
+15:24:30  say F1 (0.9s)
+15:24:30  gesture tilt x1.0
+15:24:33  CUE 1.2: (reset for next take) sleep
+15:24:33  pose level (0.4s)
+15:24:33  pose antennas_down (1.0s)
+15:24:33  pose sleep_head (2.0s)
+15:24:36  end of scene (pick the next scene)
+15:25:19  say F1_take1.wav (0.9s)
+15:25:23  SCENE 1 Title (white table): reset
+15:25:23  pose antennas_down (1.0s)
+15:25:23  pose sleep_head (2.0s)
+15:25:51  CUE 1.2: (reset for next take) sleep
+15:25:51  pose level (0.4s)
+15:25:51  pose antennas_down (1.0s)
+15:25:51  pose sleep_head (2.0s)
+15:26:47  SCENE P Thesis pitch (1 min, runs by itself): reset
+15:26:47  pose antennas_down (1.0s)
+15:26:48  pose sleep_head (2.0s)
+15:26:54  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+15:26:55  CUE P.2: (reset for next take) sleep
+15:26:55  pose level (0.4s)
+15:26:55  pose antennas_down (1.0s)
+15:26:56  pose sleep_head (2.0s)
+15:26:56  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+15:26:57  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+15:26:59  pose neutral (1.4s)
+15:26:59  pose antennas_up (0.8s)
+15:27:16  say P1_take1.wav (6.4s)
+15:27:26  say P1_take2.wav (7.6s)
+15:27:35  say P1_take3.wav (6.5s)
+15:27:44  say P1_take2.wav (7.6s)
+15:27:53  say P1_take1.wav (6.4s)
+15:28:00  P1 <- P1_take1.wav
+15:28:04  say P2_take1.wav (5.6s)
+15:28:10  say P3_take1.wav (7.4s)
+15:28:19  say P3_take2.wav (6.7s)
+15:28:29  say P3_take3.wav (6.2s)
+15:28:37  say P4_take1.wav (9.6s)
+15:28:47  say P4_take1.wav (9.6s)
+15:28:49  say P4_take2.wav (10.1s)
+15:30:05  saved pose look_aram: {'x': 0.0, 'y': 0.0, 'z': 0.0, 'roll': 0.0, 'pitch': 8.53, 'yaw': -41.57, 'body': 0.0}
+15:30:26  SCENE P Thesis pitch (1 min, runs by itself): reset
+15:30:26  pose antennas_down (1.0s)
+15:30:26  pose sleep_head (2.0s)
+15:30:33  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+15:30:38  pose neutral (1.4s)
+15:30:38  pose antennas_up (0.8s)
+15:30:39  say P1 (6.4s)
+15:30:46  pose neutral (0.6s)
+15:30:47  say P2 (5.6s)
+15:30:53  gesture shrug x1.0
+15:30:53  say P3 (7.4s)
+15:31:01  gesture tilt x1.0
+15:31:01  say P4 (9.6s)
+15:31:10  pose level (0.4s)
+15:31:11  pose look_aram (0.9s)
+15:31:20  say P5 (8.0s)
+15:31:29  pose neutral (0.8s)
+15:31:29  say P6a (3.8s)
+15:31:33  gesture perk x1.0
+15:31:33  say P_mmhm (1.3s)
+15:31:35  say P6b (2.3s)
+15:31:37  gesture dip x1.0
+15:31:37  say P_sad (0.7s)
+15:31:38  pose neutral (0.6s)
+15:31:38  say P6c (2.0s)
+15:31:41  say P7 (1.1s)
+15:31:42  pose look_aram (0.9s)
+15:31:46  gesture small_nod x1.0
+15:31:52  SCENE P Thesis pitch (1 min, runs by itself): reset
+15:31:52  pose antennas_down (1.0s)
+15:31:53  pose sleep_head (2.0s)
+15:32:23  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+15:32:28  pose neutral (1.4s)
+15:32:29  pose antennas_up (0.8s)
+15:32:30  say P1 (6.4s)
+15:32:37  pose neutral (0.6s)
+15:32:37  say P2 (5.6s)
+15:32:43  gesture shrug x1.0
+15:32:43  say P3 (7.4s)
+15:32:51  gesture tilt x1.0
+15:32:51  say P4 (9.6s)
+15:33:01  pose level (0.4s)
+15:33:02  pose look_aram (0.9s)
+15:33:11  say P5 (8.0s)
+15:33:19  pose neutral (0.8s)
+15:33:20  say P6a (3.8s)
+15:33:24  gesture perk x1.0
+15:33:24  say P_mmhm (1.3s)
+15:33:25  say P6b (2.3s)
+15:33:28  gesture dip x1.0
+15:33:28  say P_sad (0.7s)
+15:33:28  pose neutral (0.6s)
+15:33:29  say P6c (2.0s)
+15:33:32  say P7 (1.1s)
+15:33:33  pose look_aram (0.9s)
+15:33:37  gesture small_nod x1.0
+15:33:42  SCENE P Thesis pitch (1 min, runs by itself): reset
+15:33:42  pose antennas_down (1.0s)
+15:33:42  pose sleep_head (2.0s)
+15:40:02  reloaded script, poses, limits
+15:40:37  say P5_take1.wav (8.5s)
+15:40:49  pose neutral (1.4s)
+15:40:50  pose antennas_up (0.8s)
+15:40:55  say P5_take2.wav (8.8s)
+15:40:58  say P5_take3.wav (9.6s)
+15:41:01  say P5_take4.wav (8.4s)
+15:41:15  say P5_take5.wav (10.2s)
+15:41:27  P5 <- P5_take5.wav
+15:41:35  P5 <- P5_take4.wav
+15:41:38  say P5_take1.wav (8.5s)
+15:41:42  P5 <- P5_take4.wav
+15:41:44  say P5_take4.wav (8.4s)
+15:41:46  P5 <- P5_take4.wav
+15:42:38  reloaded script, poses, limits
+15:42:42  say P5_take1.wav (8.5s)
+15:42:45  say P5_take4.wav (8.4s)
+15:50:30  reloaded script, poses, limits
+15:50:37  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+15:50:42  pose neutral (1.4s)
+15:50:43  pose antennas_up (0.8s)
+15:50:44  say P1 (5.7s)
+15:50:50  pose neutral (0.5s)
+15:50:50  say P2 (4.9s)
+15:50:55  gesture shrug x1.0
+15:50:55  say P3 (6.6s)
+15:51:02  gesture tilt_short x1.0
+15:51:02  say P4 (8.6s)
+15:51:11  pose look_aram (0.9s)
+15:51:20  say P5 (7.5s)
+15:51:27  pose neutral (0.6s)
+15:51:28  say P6a (3.4s)
+15:51:31  say P6b (2.0s)
+15:51:33  say P6c (1.7s)
+15:51:36  say P7 (0.9s)
+15:51:37  pose look_aram (0.9s)
+15:51:41  gesture small_nod x1.0
+15:51:45  SCENE P Thesis pitch (1 min, runs by itself): reset
+15:51:45  pose antennas_down (1.0s)
+15:51:45  pose sleep_head (2.0s)
+16:13:23  === director stopped ===
+18:10:30  === director started ===
+18:10:44  CUE 1.1: D (off): 'Hi Ari.'  ->  wake, 'Hi! I'm Ari.', tilt
+18:10:44  pose neutral (1.4s)
+18:10:45  pose antennas_up (0.8s)
+18:10:46  say F1 (0.9s)
+18:10:46  gesture tilt x1.0
+18:10:55  SCENE 1 Title (white table): reset
+18:10:55  pose antennas_down (1.0s)
+18:10:55  pose sleep_head (2.0s)
+18:11:03  SCENE P Thesis pitch (1 min, runs by itself): reset
+18:11:03  pose antennas_down (1.0s)
+18:11:03  pose sleep_head (2.0s)
+18:11:06  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+18:11:11  pose neutral (1.4s)
+18:11:12  pose antennas_up (0.8s)
+18:11:13  say P1 (5.7s)
+18:11:19  pose neutral (0.5s)
+18:11:19  say P2 (4.9s)
+18:11:24  gesture shrug x1.0
+18:11:24  say P3 (6.6s)
+18:11:31  gesture tilt_short x1.0
+18:11:31  say P4 (8.6s)
+18:11:40  pose look_aram (0.9s)
+18:11:49  pose neutral (0.6s)
+18:11:49  say P5 (7.5s)
+18:11:56  say P6a (3.4s)
+18:12:00  say P6b (2.0s)
+18:12:02  say P6c (1.7s)
+18:12:04  say P7 (0.9s)
+18:12:13  CUE P.2: (reset for next take) sleep
+18:12:13  pose level (0.4s)
+18:12:13  pose antennas_down (1.0s)
+18:12:13  pose sleep_head (2.0s)
+18:20:23  === director stopped ===
+18:22:45  === director started ===
+18:23:50  SCENE P Thesis pitch (1 min, runs by itself): reset
+18:23:50  pose antennas_down (1.0s)
+18:23:50  pose sleep_head (2.0s)
+18:23:51  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+18:23:56  pose neutral (1.4s)
+18:23:56  pose antennas_up (0.8s)
+18:23:57  say P1 (5.7s)
+18:24:03  pose neutral (0.5s)
+18:24:03  say P2 (4.9s)
+18:24:08  gesture shrug x1.0
+18:24:08  say P3 (6.6s)
+18:24:15  gesture tilt_short x1.0
+18:24:15  say P4 (8.6s)
+18:24:24  pose look_aram (0.9s)
+18:24:33  pose neutral (0.6s)
+18:24:33  say P5 (7.5s)
+18:24:41  say P6a (3.4s)
+18:24:44  say P6b (2.0s)
+18:24:46  say P6c (1.7s)
+18:24:49  say P7 (0.9s)
+18:25:55  SCENE P Thesis pitch (1 min, runs by itself): reset
+18:25:55  pose antennas_down (1.0s)
+18:25:55  pose sleep_head (2.0s)
+18:26:18  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+18:26:23  pose neutral (1.4s)
+18:26:24  pose antennas_up (0.8s)
+18:26:25  say P1 (5.7s)
+18:26:31  pose neutral (0.5s)
+18:26:31  say P2 (4.9s)
+18:26:36  gesture shrug x1.0
+18:26:36  say P3 (6.6s)
+18:26:43  gesture tilt_short x1.0
+18:26:43  say P4 (8.6s)
+18:26:52  pose look_aram (0.9s)
+18:27:01  pose neutral (0.6s)
+18:27:01  say P5 (7.5s)
+18:27:08  say P6a (3.4s)
+18:27:12  say P6b (2.0s)
+18:27:14  say P6c (1.7s)
+18:27:16  say P7 (0.9s)
+18:32:33  SCENE P Thesis pitch (1 min, runs by itself): reset
+18:32:33  pose antennas_down (1.0s)
+18:32:33  pose sleep_head (2.0s)
+18:33:42  CUE P.1: Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)
+18:33:47  pose neutral (1.4s)
+18:33:48  pose antennas_up (0.8s)
+18:33:48  say P1 (5.7s)
+18:33:54  pose neutral (0.5s)
+18:33:54  say P2 (4.9s)
+18:34:00  gesture shrug x1.0
+18:34:00  say P3 (6.6s)
+18:34:07  gesture tilt_short x1.0
+18:34:07  say P4 (8.6s)
+18:34:15  pose look_aram (0.9s)
+18:34:24  pose neutral (0.6s)
+18:34:24  say P5 (7.5s)
+18:34:32  say P6a (3.4s)
+18:34:35  say P6b (2.0s)
+18:34:38  say P6c (1.7s)
+18:34:40  say P7 (0.9s)
+18:35:16  === director stopped ===
+12:28:55  === director started ===
+12:29:48  pose neutral (1.4s)
+12:29:49  pose antennas_up (0.8s)
+12:29:52  pose look_D (0.9s)
+12:29:54  pose look_bed (1.0s)
+12:29:56  pose look_computer (1.0s)
+12:29:59  gesture tilt x1.0
+12:30:00  pose neutral (1.4s)
+12:30:01  pose antennas_up (0.8s)
+12:30:03  gesture nod x1.0
+12:30:05  pose look_friend (0.9s)
+12:30:07  pose level (0.4s)
+12:30:10  pose neutral (1.4s)
+12:30:11  pose antennas_up (0.8s)
+12:30:35  pose look_D (0.9s)
+12:30:47  pose neutral (1.4s)
+12:30:47  pose antennas_up (0.8s)
+12:31:03  pose look_D (0.9s)
+12:31:12  pose look_bed (1.0s)
+12:31:17  pose look_computer (1.0s)
+12:31:24  pose look_friend (0.9s)
+12:31:31  pose neutral (1.4s)
+12:31:31  pose antennas_up (0.8s)
+12:31:37  pose antennas_down (1.0s)
+12:31:38  pose sleep_head (2.0s)
+12:32:24  pose neutral (1.4s)
+12:32:25  pose antennas_up (0.8s)
+12:38:11  === director stopped ===

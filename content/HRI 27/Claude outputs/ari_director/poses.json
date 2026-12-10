@@ -1,320 +1,382 @@
 {
- "_note": "Positions are placeholders. Teach them ON SET at the tape marks: move the head (puppet pad), then 'Save pose'. Partial poses only move the keys they list. Units: mm and degrees; +pitch = nose down, +yaw = robot's left.",
- "poses": {
-  "neutral": {
-   "x": 0,
-   "y": 0,
-   "z": 0,
-   "roll": 0,
-   "pitch": 0,
-   "yaw": 0,
-   "body": 0
-  },
-  "level": {
-   "roll": 0
-  },
-  "antennas_up": {
-   "ant_r": -10,
-   "ant_l": 10
-  },
-  "antennas_down": {
-   "ant_r": 175,
-   "ant_l": -175
-  },
-  "sleep_head": {
-   "x": 0,
-   "y": 0,
-   "z": -26,
-   "roll": 0,
-   "pitch": 3,
-   "yaw": 0,
-   "body": 0
-  },
-  "look_D": {
-   "x": 0,
-   "y": 0,
-   "z": 1,
-   "roll": 0,
-   "pitch": -4,
-   "yaw": -30,
-   "body": 0
-  },
-  "look_friend": {
-   "x": 0,
-   "y": 0,
-   "z": 1,
-   "roll": 0,
-   "pitch": -6,
-   "yaw": 38,
-   "body": 0
-  },
-  "look_bed": {
-   "x": 0,
-   "y": 0,
-   "z": -2,
-   "roll": 0,
-   "pitch": 14,
-   "yaw": 25,
-   "body": 0
-  },
-  "look_computer": {
-   "x": 0,
-   "y": 0,
-   "z": 0,
-   "roll": 0,
-   "pitch": 2,
-   "yaw": -35,
-   "body": 0
-  }
- },
- "durations": {
-  "neutral": 1.2,
-  "level": 0.4,
-  "antennas_up": 0.7,
-  "antennas_down": 1.0,
-  "sleep_head": 2.0,
-  "look_D": 0.9,
-  "look_friend": 0.9,
-  "look_bed": 1.0,
-  "look_computer": 1.0
- },
- "gestures": {
-  "tilt": {
-   "frames": [
-    {
-     "t": 0
+  "_note": "Positions are placeholders. Teach them ON SET at the tape marks: move the head (puppet pad), then 'Save pose'. Partial poses only move the keys they list. Units: mm and degrees; +pitch = nose down, +yaw = robot's left.",
+  "poses": {
+    "neutral": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "roll": 0,
+      "pitch": 0,
+      "yaw": 0,
+      "body": 0
     },
-    {
-     "t": 0.5,
-     "roll": 10,
-     "pitch": -2,
-     "z": 1
+    "level": {
+      "roll": 0
+    },
+    "antennas_up": {
+      "ant_r": -10,
+      "ant_l": 10
+    },
+    "antennas_down": {
+      "ant_r": 175,
+      "ant_l": -175
+    },
+    "sleep_head": {
+      "x": 0,
+      "y": 0,
+      "z": -26,
+      "roll": 0,
+      "pitch": 3,
+      "yaw": 0,
+      "body": 0
+    },
+    "look_D": {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "roll": 0,
+      "pitch": -4,
+      "yaw": -30,
+      "body": 0
+    },
+    "look_friend": {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "roll": 0,
+      "pitch": -6,
+      "yaw": 38,
+      "body": 0
+    },
+    "look_bed": {
+      "x": 0,
+      "y": 0,
+      "z": -2,
+      "roll": 0,
+      "pitch": 14,
+      "yaw": 25,
+      "body": 0
+    },
+    "look_computer": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "roll": 0,
+      "pitch": 2,
+      "yaw": -35,
+      "body": 0
+    },
+    "look_aram": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "roll": 0.0,
+      "pitch": 8.53,
+      "yaw": -41.57,
+      "body": 0.0
     }
-   ],
-   "note": "holds the tilt; 'level' undoes it"
   },
-  "nod": {
-   "frames": [
-    {
-     "t": 0
-    },
-    {
-     "t": 0.2,
-     "pitch": 8
-    },
-    {
-     "t": 0.42,
-     "pitch": -1
-    },
-    {
-     "t": 0.6,
-     "pitch": 5
-    },
-    {
-     "t": 0.8,
-     "pitch": 0
-    }
-   ]
+  "durations": {
+    "neutral": 1.2,
+    "level": 0.4,
+    "antennas_up": 0.7,
+    "antennas_down": 1.0,
+    "sleep_head": 2.0,
+    "look_D": 0.9,
+    "look_friend": 0.9,
+    "look_bed": 1.0,
+    "look_computer": 1.0,
+    "look_aram": 0.9
   },
-  "small_nod": {
-   "frames": [
-    {
-     "t": 0
+  "gestures": {
+    "tilt": {
+      "frames": [
+        {
+          "t": 0
+        },
+        {
+          "t": 0.5,
+          "roll": 10,
+          "pitch": -2,
+          "z": 1
+        }
+      ],
+      "note": "holds the tilt; 'level' undoes it"
     },
-    {
-     "t": 0.22,
-     "pitch": 5
+    "nod": {
+      "frames": [
+        {
+          "t": 0
+        },
+        {
+          "t": 0.2,
+          "pitch": 8
+        },
+        {
+          "t": 0.42,
+          "pitch": -1
+        },
+        {
+          "t": 0.6,
+          "pitch": 5
+        },
+        {
+          "t": 0.8,
+          "pitch": 0
+        }
+      ]
     },
-    {
-     "t": 0.5,
-     "pitch": 0
+    "small_nod": {
+      "frames": [
+        {
+          "t": 0
+        },
+        {
+          "t": 0.22,
+          "pitch": 5
+        },
+        {
+          "t": 0.5,
+          "pitch": 0
+        }
+      ]
+    },
+    "perk": {
+      "frames": [
+        {
+          "t": 0
+        },
+        {
+          "t": 0.15,
+          "ant_r": 12,
+          "ant_l": -12
+        },
+        {
+          "t": 0.45,
+          "ant_r": 0,
+          "ant_l": 0
+        }
+      ]
+    },
+    "think": {
+      "frames": [
+        {
+          "t": 0
+        },
+        {
+          "t": 0.6,
+          "roll": -6,
+          "yaw": 8,
+          "pitch": -4
+        },
+        {
+          "t": 1.6,
+          "roll": -6,
+          "yaw": 8,
+          "pitch": -4
+        },
+        {
+          "t": 2.2
+        }
+      ]
+    },
+    "breath": {
+      "frames": [
+        {
+          "t": 0
+        },
+        {
+          "t": 1.8,
+          "z": 1.5,
+          "pitch": -0.8
+        },
+        {
+          "t": 3.6
+        }
+      ]
+    },
+    "shrug": {
+      "frames": [
+        {
+          "t": 0
+        },
+        {
+          "t": 0.25,
+          "z": 2.5
+        },
+        {
+          "t": 0.55,
+          "z": 0
+        }
+      ],
+      "note": "little lift and drop"
+    },
+    "dip": {
+      "frames": [
+        {
+          "t": 0
+        },
+        {
+          "t": 0.8,
+          "pitch": 9,
+          "z": -3
+        }
+      ],
+      "note": "holds the dip; a pose undoes it"
+    },
+    "tilt_short": {
+      "frames": [
+        {
+          "t": 0
+        },
+        {
+          "t": 0.3,
+          "roll": 10,
+          "pitch": -2,
+          "z": 1
+        },
+        {
+          "t": 0.6,
+          "roll": 10,
+          "pitch": -2,
+          "z": 1
+        },
+        {
+          "t": 1.0
+        }
+      ],
+      "note": "quick tilt and back (~1 s)"
     }
-   ]
   },
-  "perk": {
-   "frames": [
+  "macros": [
     {
-     "t": 0
+      "key": "1",
+      "name": "Wake",
+      "steps": [
+        {
+          "pose": "neutral",
+          "dur": 1.4,
+          "async": true
+        },
+        {
+          "wait": 0.5
+        },
+        {
+          "pose": "antennas_up",
+          "dur": 0.8
+        }
+      ]
     },
     {
-     "t": 0.15,
-     "ant_r": 12,
-     "ant_l": -12
+      "key": "2",
+      "name": "Look at D",
+      "steps": [
+        {
+          "pose": "look_D"
+        }
+      ]
     },
     {
-     "t": 0.45,
-     "ant_r": 0,
-     "ant_l": 0
-    }
-   ]
-  },
-  "think": {
-   "frames": [
-    {
-     "t": 0
+      "key": "3",
+      "name": "Look at bed",
+      "steps": [
+        {
+          "pose": "look_bed"
+        }
+      ]
     },
     {
-     "t": 0.6,
-     "roll": -6,
-     "yaw": 8,
-     "pitch": -4
+      "key": "4",
+      "name": "Look at computer",
+      "steps": [
+        {
+          "pose": "look_computer"
+        }
+      ]
     },
     {
-     "t": 1.6,
-     "roll": -6,
-     "yaw": 8,
-     "pitch": -4
+      "key": "5",
+      "name": "Tilt",
+      "steps": [
+        {
+          "gesture": "tilt"
+        }
+      ]
     },
     {
-     "t": 2.2
-    }
-   ]
-  },
-  "breath": {
-   "frames": [
-    {
-     "t": 0
+      "key": "6",
+      "name": "Nod",
+      "steps": [
+        {
+          "gesture": "nod"
+        }
+      ]
     },
     {
-     "t": 1.8,
-     "z": 1.5,
-     "pitch": -0.8
+      "key": "7",
+      "name": "Look at friend",
+      "steps": [
+        {
+          "pose": "look_friend"
+        }
+      ]
     },
     {
-     "t": 3.6
-    }
-   ]
-  }
- },
- "macros": [
-  {
-   "key": "1",
-   "name": "Wake",
-   "steps": [
-    {
-     "pose": "neutral",
-     "dur": 1.4,
-     "async": true
+      "key": "8",
+      "name": "Level",
+      "steps": [
+        {
+          "pose": "level"
+        }
+      ]
     },
     {
-     "wait": 0.5
+      "key": "0",
+      "name": "Sleep",
+      "steps": [
+        {
+          "pose": "antennas_down",
+          "dur": 1.0,
+          "async": true
+        },
+        {
+          "wait": 0.3
+        },
+        {
+          "pose": "sleep_head",
+          "dur": 2.0
+        }
+      ]
     },
     {
-     "pose": "antennas_up",
-     "dur": 0.8
-    }
-   ]
-  },
-  {
-   "key": "2",
-   "name": "Look at D",
-   "steps": [
-    {
-     "pose": "look_D"
-    }
-   ]
-  },
-  {
-   "key": "3",
-   "name": "Look at bed",
-   "steps": [
-    {
-     "pose": "look_bed"
-    }
-   ]
-  },
-  {
-   "key": "4",
-   "name": "Look at computer",
-   "steps": [
-    {
-     "pose": "look_computer"
-    }
-   ]
-  },
-  {
-   "key": "5",
-   "name": "Tilt",
-   "steps": [
-    {
-     "gesture": "tilt"
-    }
-   ]
-  },
-  {
-   "key": "6",
-   "name": "Nod",
-   "steps": [
-    {
-     "gesture": "nod"
-    }
-   ]
-  },
-  {
-   "key": "7",
-   "name": "Look at friend",
-   "steps": [
-    {
-     "pose": "look_friend"
-    }
-   ]
-  },
-  {
-   "key": "8",
-   "name": "Level",
-   "steps": [
-    {
-     "pose": "level"
-    }
-   ]
-  },
-  {
-   "key": "0",
-   "name": "Sleep",
-   "steps": [
-    {
-     "pose": "antennas_down",
-     "dur": 1.0,
-     "async": true
+      "key": "",
+      "name": "Awake at D",
+      "steps": [
+        {
+          "pose": "antennas_up",
+          "dur": 0.7,
+          "async": true
+        },
+        {
+          "pose": "look_D",
+          "dur": 1.2
+        }
+      ]
     },
     {
-     "wait": 0.3
-    },
-    {
-     "pose": "sleep_head",
-     "dur": 2.0
+      "key": "",
+      "name": "Awake at bed",
+      "steps": [
+        {
+          "pose": "antennas_up",
+          "dur": 0.7,
+          "async": true
+        },
+        {
+          "pose": "look_bed",
+          "dur": 1.2
+        }
+      ]
     }
-   ]
-  },
-  {
-   "key": "",
-   "name": "Awake at D",
-   "steps": [
-    {
-     "pose": "antennas_up",
-     "dur": 0.7,
-     "async": true
-    },
-    {
-     "pose": "look_D",
-     "dur": 1.2
-    }
-   ]
-  },
-  {
-   "key": "",
-   "name": "Awake at bed",
-   "steps": [
-    {
-     "pose": "antennas_up",
-     "dur": 0.7,
-     "async": true
-    },
-    {
-     "pose": "look_bed",
-     "dur": 1.2
-    }
-   ]
-  }
- ]
+  ]
 }

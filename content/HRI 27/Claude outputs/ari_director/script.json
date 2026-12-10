@@ -17,7 +17,17 @@
   "F14": "Great, you've got this! I'm here for you if you need me.",
   "F15": "Say my name if you need anything.",
   "F16": "Great, good luck, bye!",
-  "F17": "Good."
+  "F17": "Good.",
+  "P1": "Hi, I'm Ari. I'm made to tutor students in the I T P shop, and I was designed to be needed less.",
+  "P2": "Humans read character into everything that moves. But only some robots are designed to have one.",
+  "P3": "My personality is written down. I'm patient, a little dry, and honest about what I can see.",
+  "P4": "Most machines are built to obey. You input, they output. I was designed to answer with a question, so people learn to do things themselves.",
+  "P5": "What Ah-rahm is asking is how much personality a robot like me should have, when it should be proactive, and when it should step back.",
+  "P6a": "Whether we leave you more capable and closer to each other,",
+  "P6b": "or more dependent and alone,",
+  "P6c": "depends on how we're designed.",
+  "P7": "But no pressure.",
+  "P_mmhm": "Mm-hm!"
  },
  "scenes": [
   {
@@ -377,64 +387,112 @@
   },
   {
    "id": "P",
-   "name": "Playground / tests",
+   "name": "Thesis pitch (1 min, runs by itself)",
    "start": [
     {
-     "macro": "Awake at D"
+     "macro": "Sleep"
     }
    ],
    "cues": [
     {
-     "label": "breathing loop x3",
+     "label": "Space ONCE: 5 s, then the whole pitch plays by itself (open the visor during the 5 s)",
      "steps": [
       {
-       "gesture": "breath"
+       "wait": 5
       },
       {
-       "gesture": "breath"
+       "macro": "Wake"
       },
       {
-       "gesture": "breath"
+       "say": "P1",
+       "block": true
+      },
+      {
+       "wait": 0.25
+      },
+      {
+       "pose": "neutral",
+       "dur": 0.5,
+       "async": true
+      },
+      {
+       "say": "P2",
+       "block": true
+      },
+      {
+       "wait": 0.25
+      },
+      {
+       "gesture": "shrug",
+       "async": true
+      },
+      {
+       "say": "P3",
+       "block": true
+      },
+      {
+       "wait": 0.25
+      },
+      {
+       "gesture": "tilt_short",
+       "async": true
+      },
+      {
+       "say": "P4",
+       "block": true
+      },
+      {
+       "wait": 0.3
+      },
+      {
+       "pose": "look_aram"
+      },
+      {
+       "wait": 8.0
+      },
+      {
+       "pose": "neutral",
+       "dur": 0.6,
+       "async": true
+      },
+      {
+       "say": "P5",
+       "block": true
+      },
+      {
+       "wait": 0.25
+      },
+      {
+       "say": "P6a",
+       "block": true
+      },
+      {
+       "say": "P6b",
+       "block": true
+      },
+      {
+       "say": "P6c",
+       "block": true
+      },
+      {
+       "wait": 0.6
+      },
+      {
+       "say": "P7",
+       "block": true
       }
      ]
     },
     {
-     "label": "think",
+     "label": "(reset for next take) sleep",
      "steps": [
       {
-       "gesture": "think"
-      }
-     ]
-    },
-    {
-     "label": "tour: D, bed, computer, friend, D",
-     "steps": [
-      {
-       "pose": "look_D"
+       "pose": "level",
+       "dur": 0.4,
+       "async": true
       },
       {
-       "wait": 0.5
-      },
-      {
-       "pose": "look_bed"
-      },
-      {
-       "wait": 0.5
-      },
-      {
-       "pose": "look_computer"
-      },
-      {
-       "wait": 0.5
-      },
-      {
-       "pose": "look_friend"
-      },
-      {
-       "wait": 0.5
-      },
-      {
-       "pose": "look_D"
+       "macro": "Sleep"
       }
      ]
     }

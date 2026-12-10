@@ -70,6 +70,8 @@ Desktop app closed. Every new Terminal window: `source ~/dev/aaram-v1/.venv/bin/
 5. Live Ari instead: stop the Director, then `cd ~/dev/aaram-v1 && reachy-mini-conversation-app --no-camera`. Never both at once.
 
 ## Shutting down to move Ari
+
+**Dec 1, 2026: the sleep-pose patch is GONE from `~/dev/aaram-v1/.venv` (no `*.orig_pollen` files), so `ari_off.py` now runs Pollen's stock sleep and can drive the visor head into the body. Don't use it until the patch is restored. Shut down instead: Director **Sleep (0)** -> Ctrl+C the Director -> Ctrl+C the daemon -> hold the head while you unplug power, then USB.**
 Stop the Director / conversation app, then `python ari_off.py` (sleeps, motors off), then Ctrl+C the daemon, unplug power, then USB.
 Never use the desktop app's Off: it still has Pollen's stock sleep, which drives this head into the body.
 
