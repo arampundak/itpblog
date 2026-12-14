@@ -1,3 +1,10 @@
+---
+date: 2026-11-24
+tags: []
+draft: true
+author:
+url:
+---
 # Ari playtest 1 — analysis (PDev, Nov 17 2026)
 
 Source: 16 session recordings in `aaram-v1/recordings/20261117-153752` to `20261117-173747` (transcripts only; audio not analyzed). Setup: Epilog Helix Mini at the red square, ITP floor, open walk-up format, Christmas-decoration templates, paper. New head with ROM limits; dance, emotion, head tracking and sweep turned off; camera off.
